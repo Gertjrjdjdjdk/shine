@@ -25,21 +25,22 @@ local REPO_RAW = "https://githubusercontent.com"
 
 local THEMES = {
 	crimson = {
-		name = "Crimson Ascension",
-		bg = Color3.fromRGB(14, 9, 12),
-		sd = Color3.fromRGB(9, 5, 8),
-		cd = Color3.fromRGB(26, 14, 18),
-		cdHv = Color3.fromRGB(36, 18, 24),
-		cdOn = Color3.fromRGB(46, 16, 22),
-		br = Color3.fromRGB(165, 28, 35),
-		rd = Color3.fromRGB(235, 34, 44),
-		glow = Color3.fromRGB(255, 75, 85),
-		tx = Color3.fromRGB(255, 245, 247),
-		sb = Color3.fromRGB(210, 160, 168),
-		g1 = Color3.fromRGB(48, 12, 18),
-		g2 = Color3.fromRGB(36, 10, 15),
+		name = "Shadow Fiend (Crimson)",
+		bg = Color3.fromRGB(11, 5, 7),
+		sd = Color3.fromRGB(7, 3, 5),
+		cd = Color3.fromRGB(22, 10, 14),
+		cdHv = Color3.fromRGB(34, 14, 19),
+		cdOn = Color3.fromRGB(46, 13, 19),
+		br = Color3.fromRGB(165, 24, 30),
+		rd = Color3.fromRGB(235, 32, 42),
+		glow = Color3.fromRGB(255, 85, 55),
+		tx = Color3.fromRGB(255, 244, 245),
+		sb = Color3.fromRGB(215, 155, 162),
+		g1 = Color3.fromRGB(48, 10, 15),
+		g2 = Color3.fromRGB(28, 6, 10),
 		snow = false,
-		trackTitle = "Miura (Crimson Theme)",
+		sf = true,
+		trackTitle = "Miura (Nevermore)",
 		localFile = "miura.mp3",
 		remoteUrl = REPO_RAW .. "miura.mp3",
 		fallbackId = "rbxassetid://1848354536"
@@ -59,6 +60,7 @@ local THEMES = {
 		g1 = Color3.fromRGB(28, 52, 82),
 		g2 = Color3.fromRGB(20, 38, 62),
 		snow = true,
+		sf = false,
 		trackTitle = "Route 03 Studio - This Feeling",
 		localFile = "this_feeling.mp3",
 		remoteUrl = REPO_RAW .. "this_feeling.mp3",
@@ -79,6 +81,7 @@ local THEMES = {
 		g1 = Color3.fromRGB(42, 20, 68),
 		g2 = Color3.fromRGB(30, 15, 50),
 		snow = false,
+		sf = false,
 		trackTitle = "Violet Night (Custom)",
 		localFile = "violet.mp3",
 		remoteUrl = REPO_RAW .. "violet.mp3",
@@ -99,6 +102,7 @@ local THEMES = {
 		g1 = Color3.fromRGB(16, 48, 34),
 		g2 = Color3.fromRGB(12, 36, 26),
 		snow = false,
+		sf = false,
 		trackTitle = "Emerald Matrix (Custom)",
 		localFile = "emerald.mp3",
 		remoteUrl = REPO_RAW .. "emerald.mp3",
@@ -120,199 +124,408 @@ local function applyHandwrittenFont(label, isBold)
 	end)
 end
 
-local function createDiscordLogo(parent, scale, mainColor, eyeColor, baseZ)
-	local z = baseZ or 6
-	local wrap = Instance.new("Frame")
-	wrap.Size = UDim2.new(0, math.floor(24 * scale), 0, math.floor(18 * scale))
-	wrap.Position = UDim2.new(0.5, -math.floor(12 * scale), 0.5, -math.floor(9 * scale))
-	wrap.BackgroundColor3 = mainColor
-	wrap.BorderSizePixel = 0
-	wrap.ZIndex = z
-	wrap.Parent = parent
-	Instance.new("UICorner", wrap).CornerRadius = UDim.new(0, math.max(4, math.floor(6 * scale)))
+-- === СБОРКА SHADOW FIEND (ГОЛОВА СВЕРХУ + КРЫЛЬЯ ПО БОКАМ) ===
+local function createShadowFiendRig(hostFrame)
+	local sfRoot = Instance.new("Frame")
+	sfRoot.Name = "ShadowFiendRig"
+	sfRoot.Size = UDim2.new(1, 0, 1, 0)
+	sfRoot.BackgroundTransparency = 1
+	sfRoot.ZIndex = 0
+	sfRoot.Parent = hostFrame
 
-	local earL = Instance.new("Frame")
-	earL.Size = UDim2.new(0.24, 0, 0.35, 0)
-	earL.Position = UDim2.new(0.12, 0, -0.14, 0)
-	earL.Rotation = -12
-	earL.BackgroundColor3 = mainColor
-	earL.BorderSizePixel = 0
-	earL.ZIndex = z
-	earL.Parent = wrap
-	Instance.new("UICorner", earL).CornerRadius = UDim.new(1, 0)
+	local darkShadow = Color3.fromRGB(10, 4, 6)
+	local midCrimson = Color3.fromRGB(135, 16, 22)
+	local fireEdge = Color3.fromRGB(255, 78, 38)
+	local soulCore = Color3.fromRGB(255, 185, 80)
 
-	local earR = Instance.new("Frame")
-	earR.Size = UDim2.new(0.24, 0, 0.35, 0)
-	earR.Position = UDim2.new(0.64, 0, -0.14, 0)
-	earR.Rotation = 12
-	earR.BackgroundColor3 = mainColor
-	earR.BorderSizePixel = 0
-	earR.ZIndex = z
-	earR.Parent = wrap
-	Instance.new("UICorner", earR).CornerRadius = UDim.new(1, 0)
-
-	local legL = Instance.new("Frame")
-	legL.Size = UDim2.new(0.26, 0, 0.36, 0)
-	legL.Position = UDim2.new(0.08, 0, 0.78, 0)
-	legL.Rotation = 14
-	legL.BackgroundColor3 = mainColor
-	legL.BorderSizePixel = 0
-	legL.ZIndex = z
-	legL.Parent = wrap
-	Instance.new("UICorner", legL).CornerRadius = UDim.new(1, 0)
-
-	local legR = Instance.new("Frame")
-	legR.Size = UDim2.new(0.26, 0, 0.36, 0)
-	legR.Position = UDim2.new(0.66, 0, 0.78, 0)
-	legR.Rotation = -14
-	legR.BackgroundColor3 = mainColor
-	legR.BorderSizePixel = 0
-	legR.ZIndex = z
-	legR.Parent = wrap
-	Instance.new("UICorner", legR).CornerRadius = UDim.new(1, 0)
-
-	local eyeL = Instance.new("Frame")
-	eyeL.Size = UDim2.new(0.22, 0, 0.32, 0)
-	eyeL.Position = UDim2.new(0.22, 0, 0.36, 0)
-	eyeL.BackgroundColor3 = eyeColor
-	eyeL.BorderSizePixel = 0
-	eyeL.ZIndex = z + 2
-	eyeL.Parent = wrap
-	Instance.new("UICorner", eyeL).CornerRadius = UDim.new(1, 0)
-
-	local eyeR = Instance.new("Frame")
-	eyeR.Size = UDim2.new(0.22, 0, 0.32, 0)
-	eyeR.Position = UDim2.new(0.56, 0, 0.36, 0)
-	eyeR.BackgroundColor3 = eyeColor
-	eyeR.BorderSizePixel = 0
-	eyeR.ZIndex = z + 2
-	eyeR.Parent = wrap
-	Instance.new("UICorner", eyeR).CornerRadius = UDim.new(1, 0)
-
-	return wrap, {wrap, earL, earR, legL, legR}, {eyeL, eyeR}
-end
-
-local function createFarmLogo(parent, mainColor, baseZ)
-	local z = baseZ or 6
-	local wrap = Instance.new("Frame")
-	wrap.Size = UDim2.new(0, 20, 0, 20)
-	wrap.Position = UDim2.new(0.5, -10, 0.5, -10)
-	wrap.BackgroundTransparency = 1
-	wrap.ZIndex = z
-	wrap.Parent = parent
-
-	local head = Instance.new("Frame")
-	head.Size = UDim2.new(0, 14, 0, 7)
-	head.Position = UDim2.new(0.5, -7, 0, 2)
-	head.Rotation = -35
-	head.BackgroundColor3 = mainColor
-	head.BorderSizePixel = 0
-	head.ZIndex = z
-	head.Parent = wrap
-	Instance.new("UICorner", head).CornerRadius = UDim.new(0, 2)
-
-	local handle = Instance.new("Frame")
-	handle.Size = UDim2.new(0, 4, 0, 14)
-	handle.Position = UDim2.new(0.5, -1, 0, 5)
-	handle.Rotation = -35
-	handle.BackgroundColor3 = mainColor
-	handle.BorderSizePixel = 0
-	handle.ZIndex = z
-	handle.Parent = wrap
-	Instance.new("UICorner", handle).CornerRadius = UDim.new(0, 2)
-
-	return {head, handle}
-end
-
-local function createSettingsLogo(parent, mainColor, eyeColor, baseZ)
-	local z = baseZ or 6
-	local wrap = Instance.new("Frame")
-	wrap.Size = UDim2.new(0, 16, 0, 16)
-	wrap.Position = UDim2.new(0.5, -8, 0.5, -8)
-	wrap.BackgroundColor3 = mainColor
-	wrap.BorderSizePixel = 0
-	wrap.ZIndex = z
-	wrap.Parent = parent
-	Instance.new("UICorner", wrap).CornerRadius = UDim.new(1, 0)
-
-	local hole = Instance.new("Frame")
-	hole.Size = UDim2.new(0, 7, 0, 7)
-	hole.Position = UDim2.new(0.5, -3.5, 0.5, -3.5)
-	hole.BackgroundColor3 = eyeColor
-	hole.BorderSizePixel = 0
-	hole.ZIndex = z + 1
-	hole.Parent = wrap
-	Instance.new("UICorner", hole).CornerRadius = UDim.new(1, 0)
-
-	return {wrap}, hole
-end
-
-local dirChunks = {
-	"Volume in drive C is SHINE_OS [8A4F]",
-	"Directory of C:\\Windows\\System32\\shine",
-	"04.12.2026 02:37 <DIR> . [0x7FF8A1]",
-	"04.12.2026 02:37 <DIR> .. [0x7FF8A2]",
-	"04.12.2026 02:37 148,992 shine_core.sys",
-	"04.12.2026 02:37 64,512 mog_hook_x64.dll",
-	"Directory of C:\\Shine\\MogAscension\\Core",
-	"04.12.2026 02:37 32,768 orb_tracker.bin",
-	"04.12.2026 02:37 19,456 qte_resolver.dat",
-	"04.12.2026 02:37 512,000 glass_render.pak",
-	"14 File(s) 1,842,920 bytes | 0 Error(s)"
-}
-
-local function buildSectorText(seed)
-	local rows = {}
-	for r = 1, 18 do
-		local lineParts = {}
-		for c = 1, 5 do
-			local idx = ((r + c + seed) % #dirChunks) + 1
-			table.insert(lineParts, dirChunks[idx] .. string.format(" [0x%04X]", (r * 37 + c * 91 + seed * 13) % 65535))
-		end
-		table.insert(rows, table.concat(lineParts, " | "))
+	local function styleFeather(frame, rotSign)
+		local g = Instance.new("UIGradient")
+		g.Rotation = rotSign > 0 and 15 or 165
+		g.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, darkShadow),
+			ColorSequenceKeypoint.new(0.65, midCrimson),
+			ColorSequenceKeypoint.new(1, fireEdge)
+		})
+		g.Parent = frame
+		local st = Instance.new("UIStroke")
+		st.Color = fireEdge
+		st.Thickness = 1
+		st.Transparency = 0.45
+		st.Parent = frame
 	end
-	return table.concat(rows, "\n")
+
+	-- ЛЕВОЕ И ПРАВОЕ КРЫЛЬЯ
+	local leftWing = Instance.new("Frame")
+	leftWing.Name = "LeftWing"
+	leftWing.Size = UDim2.new(0, 115, 0, 240)
+	leftWing.Position = UDim2.new(0, -92, 0, 26)
+	leftWing.BackgroundTransparency = 1
+	leftWing.ZIndex = 0
+	leftWing.Parent = sfRoot
+
+	local rightWing = Instance.new("Frame")
+	rightWing.Name = "RightWing"
+	rightWing.Size = UDim2.new(0, 115, 0, 240)
+	rightWing.Position = UDim2.new(1, -23, 0, 26)
+	rightWing.BackgroundTransparency = 1
+	rightWing.ZIndex = 0
+	rightWing.Parent = sfRoot
+
+	local featherSpecs = {
+		{w = 108, h = 24, y = 10, ang = -24, xOff = 8},
+		{w = 102, h = 22, y = 44, ang = -15, xOff = 12},
+		{w = 92,  h = 20, y = 78, ang = -6,  xOff = 18},
+		{w = 78,  h = 18, y = 112, ang = 4,  xOff = 26},
+		{w = 62,  h = 16, y = 144, ang = 14, xOff = 36}
+	}
+
+	for _, sp in ipairs(featherSpecs) do
+		-- Левое перо
+		local lf = Instance.new("Frame")
+		lf.Size = UDim2.new(0, sp.w, 0, sp.h)
+		lf.Position = UDim2.new(0, sp.xOff, 0, sp.y)
+		lf.Rotation = sp.ang
+		lf.BackgroundColor3 = Color3.new(1, 1, 1)
+		lf.BorderSizePixel = 0
+		lf.ZIndex = 0
+		lf.Parent = leftWing
+		Instance.new("UICorner", lf).CornerRadius = UDim.new(1, 0)
+		styleFeather(lf, -1)
+
+		-- Правое перо
+		local rf = Instance.new("Frame")
+		rf.Size = UDim2.new(0, sp.w, 0, sp.h)
+		rf.Position = UDim2.new(1, -sp.w - sp.xOff, 0, sp.y)
+		rf.Rotation = -sp.ang
+		rf.BackgroundColor3 = Color3.new(1, 1, 1)
+		rf.BorderSizePixel = 0
+		rf.ZIndex = 0
+		rf.Parent = rightWing
+		Instance.new("UICorner", rf).CornerRadius = UDim.new(1, 0)
+		styleFeather(rf, 1)
+	end
+
+	-- ГОЛОВА SHADOW FIEND СВЕРХУ ОКНА
+	local headWrap = Instance.new("Frame")
+	headWrap.Name = "SFHead"
+	headWrap.Size = UDim2.new(0, 140, 0, 86)
+	headWrap.Position = UDim2.new(0.5, -70, 0, -72)
+	headWrap.BackgroundTransparency = 1
+	headWrap.ZIndex = 3
+	headWrap.Parent = sfRoot
+
+	-- Пылающая корона душ позади головы
+	local crownSpecs = {
+		{w = 12, h = 34, x = 52, y = 6, rot = -14},
+		{w = 14, h = 44, x = 63, y = 0, rot = 0},
+		{w = 12, h = 34, x = 76, y = 6, rot = 14}
+	}
+	for _, cs in ipairs(crownSpecs) do
+		local fl = Instance.new("Frame")
+		fl.Size = UDim2.new(0, cs.w, 0, cs.h)
+		fl.Position = UDim2.new(0, cs.x, 0, cs.y)
+		fl.Rotation = cs.rot
+		fl.BackgroundColor3 = fireEdge
+		fl.BackgroundTransparency = 0.15
+		fl.BorderSizePixel = 0
+		fl.ZIndex = 2
+		fl.Parent = headWrap
+		Instance.new("UICorner", fl).CornerRadius = UDim.new(1, 0)
+		local fg = Instance.new("UIGradient")
+		fg.Rotation = 90
+		fg.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, soulCore),
+			ColorSequenceKeypoint.new(0.5, fireEdge),
+			ColorSequenceKeypoint.new(1, darkShadow)
+		})
+		fg.Parent = fl
+	end
+
+	-- 4 Демонических рога СФа (2 больших внешних + 2 верхних)
+	local horns = {
+		{w = 14, h = 48, x = 22, y = 10, rot = -34},
+		{w = 14, h = 48, x = 104, y = 10, rot = 34},
+		{w = 10, h = 36, x = 40, y = 4, rot = -18},
+		{w = 10, h = 36, x = 90, y = 4, rot = 18}
+	}
+	for _, hr in ipairs(horns) do
+		local horn = Instance.new("Frame")
+		horn.Size = UDim2.new(0, hr.w, 0, hr.h)
+		horn.Position = UDim2.new(0, hr.x, 0, hr.y)
+		horn.Rotation = hr.rot
+		horn.BackgroundColor3 = Color3.new(1, 1, 1)
+		horn.BorderSizePixel = 0
+		horn.ZIndex = 3
+		horn.Parent = headWrap
+		Instance.new("UICorner", horn).CornerRadius = UDim.new(0, 5)
+		local hg = Instance.new("UIGradient")
+		hg.Rotation = 90
+		hg.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, fireEdge),
+			ColorSequenceKeypoint.new(0.45, midCrimson),
+			ColorSequenceKeypoint.new(1, darkShadow)
+		})
+		hg.Parent = horn
+	end
+
+	-- Череп / маска Невермора
+	local skull = Instance.new("Frame")
+	skull.Size = UDim2.new(0, 56, 0, 54)
+	skull.Position = UDim2.new(0.5, -28, 0, 24)
+	skull.BackgroundColor3 = darkShadow
+	skull.BorderSizePixel = 0
+	skull.ZIndex = 4
+	skull.Parent = headWrap
+	Instance.new("UICorner", skull).CornerRadius = UDim.new(0, 14)
+
+	local skullSt = Instance.new("UIStroke")
+	skullSt.Color = fireEdge
+	skullSt.Thickness = 1.5
+	skullSt.Transparency = 0.2
+	skullSt.Parent = skull
+
+	local skullGrad = Instance.new("UIGradient")
+	skullGrad.Rotation = 90
+	skullGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(32, 8, 12)),
+		ColorSequenceKeypoint.new(0.6, darkShadow),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(85, 12, 18))
+	})
+	skullGrad.Parent = skull
+
+	-- Нижняя челюсть / скулы
+	local jaw = Instance.new("Frame")
+	jaw.Size = UDim2.new(0, 34, 0, 22)
+	jaw.Position = UDim2.new(0.5, -17, 0, 62)
+	jaw.BackgroundColor3 = darkShadow
+	jaw.BorderSizePixel = 0
+	jaw.ZIndex = 4
+	jaw.Parent = headWrap
+	Instance.new("UICorner", jaw).CornerRadius = UDim.new(0, 7)
+	local jawSt = Instance.new("UIStroke")
+	jawSt.Color = midCrimson
+	jawSt.Thickness = 1.2
+	jawSt.Parent = jaw
+
+	-- Пылающая пасть (разлом душ)
+	local mouthGlow = Instance.new("Frame")
+	mouthGlow.Size = UDim2.new(0, 22, 0, 5)
+	mouthGlow.Position = UDim2.new(0.5, -11, 0, 8)
+	mouthGlow.BackgroundColor3 = soulCore
+	mouthGlow.BorderSizePixel = 0
+	mouthGlow.ZIndex = 5
+	mouthGlow.Parent = jaw
+	Instance.new("UICorner", mouthGlow).CornerRadius = UDim.new(1, 0)
+
+	-- 3 Пылающих глаза Shadow Fiend
+	local eyeL = Instance.new("Frame")
+eyeL.Size = UDim2.new(0, 14, 0, 6)
+eyeL.Position = UDim2.new(0, 8, 0, 24)
+eyeL.Rotation = 18
+eyeL.BackgroundColor3 = soulCore
+eyeL.BorderSizePixel = 0
+eyeL.ZIndex = 6
+eyeL.Parent = skull
+Instance.new("UICorner", eyeL).CornerRadius = UDim.new(1, 0)
+local eyeR = Instance.new("Frame")
+eyeR.Size = UDim2.new(0, 14, 0, 6)
+eyeR.Position = UDim2.new(1, -22, 0, 24)
+eyeR.Rotation = -18
+eyeR.BackgroundColor3 = soulCore
+eyeR.BorderSizePixel = 0
+eyeR.ZIndex = 6
+eyeR.Parent = skull
+Instance.new("UICorner", eyeR).CornerRadius = UDim.new(1, 0)
+local eyeThird = Instance.new("Frame")
+eyeThird.Size = UDim2.new(0, 6, 0, 10)
+eyeThird.Position = UDim2.new(0.5, -3, 0, 11)
+eyeThird.BackgroundColor3 = fireEdge
+eyeThird.BorderSizePixel = 0
+eyeThird.ZIndex = 6
+eyeThird.Parent = skull
+Instance.new("UICorner", eyeThird).CornerRadius = UDim.new(1, 0)
+return {
+root = sfRoot,
+leftWing = leftWing,
+rightWing = rightWing,
+head = headWrap,
+eyes = {eyeL, eyeR, eyeThird, mouthGlow}
+}
 end
-
+-- === ВЕКТОРНЫЕ ИКОНКИ ВКЛАДОК ===
+local function createDiscordLogo(parent, scale, mainColor, eyeColor, baseZ)
+local z = baseZ or 6
+local wrap = Instance.new("Frame")
+wrap.Size = UDim2.new(0, math.floor(24 * scale), 0, math.floor(18 * scale))
+wrap.Position = UDim2.new(0.5, -math.floor(12 * scale), 0.5, -math.floor(9 * scale))
+wrap.BackgroundColor3 = mainColor
+wrap.BorderSizePixel = 0
+wrap.ZIndex = z
+wrap.Parent = parent
+Instance.new("UICorner", wrap).CornerRadius = UDim.new(0, math.max(4, math.floor(6 * scale)))
+local earL = Instance.new("Frame")
+earL.Size = UDim2.new(0.24, 0, 0.35, 0)
+earL.Position = UDim2.new(0.12, 0, -0.14, 0)
+earL.Rotation = -12
+earL.BackgroundColor3 = mainColor
+earL.BorderSizePixel = 0
+earL.ZIndex = z
+earL.Parent = wrap
+Instance.new("UICorner", earL).CornerRadius = UDim.new(1, 0)
+local earR = Instance.new("Frame")
+earR.Size = UDim2.new(0.24, 0, 0.35, 0)
+earR.Position = UDim2.new(0.64, 0, -0.14, 0)
+earR.Rotation = 12
+earR.BackgroundColor3 = mainColor
+earR.BorderSizePixel = 0
+earR.ZIndex = z
+earR.Parent = wrap
+Instance.new("UICorner", earR).CornerRadius = UDim.new(1, 0)
+local legL = Instance.new("Frame")
+legL.Size = UDim2.new(0.26, 0, 0.36, 0)
+legL.Position = UDim2.new(0.08, 0, 0.78, 0)
+legL.Rotation = 14
+legL.BackgroundColor3 = mainColor
+legL.BorderSizePixel = 0
+legL.ZIndex = z
+legL.Parent = wrap
+Instance.new("UICorner", legL).CornerRadius = UDim.new(1, 0)
+local legR = Instance.new("Frame")
+legR.Size = UDim2.new(0.26, 0, 0.36, 0)
+legR.Position = UDim2.new(0.66, 0, 0.78, 0)
+legR.Rotation = -14
+legR.BackgroundColor3 = mainColor
+legR.BorderSizePixel = 0
+legR.ZIndex = z
+legR.Parent = wrap
+Instance.new("UICorner", legR).CornerRadius = UDim.new(1, 0)
+local eyeL = Instance.new("Frame")
+eyeL.Size = UDim2.new(0.22, 0, 0.32, 0)
+eyeL.Position = UDim2.new(0.22, 0, 0.36, 0)
+eyeL.BackgroundColor3 = eyeColor
+eyeL.BorderSizePixel = 0
+eyeL.ZIndex = z + 2
+eyeL.Parent = wrap
+Instance.new("UICorner", eyeL).CornerRadius = UDim.new(1, 0)
+local eyeR = Instance.new("Frame")
+eyeR.Size = UDim2.new(0.22, 0, 0.32, 0)
+eyeR.Position = UDim2.new(0.56, 0, 0.36, 0)
+eyeR.BackgroundColor3 = eyeColor
+eyeR.BorderSizePixel = 0
+eyeR.ZIndex = z + 2
+eyeR.Parent = wrap
+Instance.new("UICorner", eyeR).CornerRadius = UDim.new(1, 0)
+return wrap, {wrap, earL, earR, legL, legR}, {eyeL, eyeR}
+end
+local function createFarmLogo(parent, mainColor, baseZ)
+local z = baseZ or 6
+local wrap = Instance.new("Frame")
+wrap.Size = UDim2.new(0, 20, 0, 20)
+wrap.Position = UDim2.new(0.5, -10, 0.5, -10)
+wrap.BackgroundTransparency = 1
+wrap.ZIndex = z
+wrap.Parent = parent
+local head = Instance.new("Frame")
+head.Size = UDim2.new(0, 14, 0, 7)
+head.Position = UDim2.new(0.5, -7, 0, 2)
+head.Rotation = -35
+head.BackgroundColor3 = mainColor
+head.BorderSizePixel = 0
+head.ZIndex = z
+head.Parent = wrap
+Instance.new("UICorner", head).CornerRadius = UDim.new(0, 2)
+local handle = Instance.new("Frame")
+handle.Size = UDim2.new(0, 4, 0, 14)
+handle.Position = UDim2.new(0.5, -1, 0, 5)
+handle.Rotation = -35
+handle.BackgroundColor3 = mainColor
+handle.BorderSizePixel = 0
+handle.ZIndex = z
+handle.Parent = wrap
+Instance.new("UICorner", handle).CornerRadius = UDim.new(0, 2)
+return {head, handle}
+end
+local function createSettingsLogo(parent, mainColor, eyeColor, baseZ)
+local z = baseZ or 6
+local wrap = Instance.new("Frame")
+wrap.Size = UDim2.new(0, 16, 0, 16)
+wrap.Position = UDim2.new(0.5, -8, 0.5, -8)
+wrap.BackgroundColor3 = mainColor
+wrap.BorderSizePixel = 0
+wrap.ZIndex = z
+wrap.Parent = parent
+Instance.new("UICorner", wrap).CornerRadius = UDim.new(1, 0)
+local hole = Instance.new("Frame")
+hole.Size = UDim2.new(0, 7, 0, 7)
+hole.Position = UDim2.new(0.5, -3.5, 0.5, -3.5)
+hole.BackgroundColor3 = eyeColor
+hole.BorderSizePixel = 0
+hole.ZIndex = z + 1
+hole.Parent = wrap
+Instance.new("UICorner", hole).CornerRadius = UDim.new(1, 0)
+return {wrap}, hole
+end
+local dirChunks = {
+"Volume in drive C is NEVERMORE_OS [8A4F]",
+"Directory of C:\Windows\System32\shine",
+"04.12.2026 02:44  . [0x7FF8A1]",
+"04.12.2026 02:44  .. [0x7FF8A2]",
+"04.12.2026 02:44 148,992 requiem_souls.sys",
+"04.12.2026 02:44 64,512 mog_hook_x64.dll",
+"Directory of C:\Shine\MogAscension\Core",
+"04.12.2026 02:44 32,768 orb_tracker.bin",
+"04.12.2026 02:44 19,456 qte_resolver.dat",
+"04.12.2026 02:44 512,000 shadow_raze.pak",
+"14 File(s) 1,842,920 bytes | 0 Error(s)"
+}
+local function buildSectorText(seed)
+local rows = {}
+for r = 1, 18 do
+local lineParts = {}
+for c = 1, 5 do
+local idx = ((r + c + seed) % #dirChunks) + 1
+table.insert(lineParts, dirChunks[idx] .. string.format(" [0x%04X]", (r * 37 + c * 91 + seed * 13) % 65535))
+end
+table.insert(rows, table.concat(lineParts, " | "))
+end
+return table.concat(rows, "\n")
+end
 local function playSplash(mainText, onDone)
-	local spGui = Instance.new("ScreenGui")
-	spGui.Name = "ShineSplash"
-	spGui.IgnoreGuiInset = true
-	spGui.DisplayOrder = 999
-	spGui.Parent = uiParent
-
-	local overlay = Instance.new("Frame")
-	overlay.Size = UDim2.new(1, 0, 1, 0)
-	overlay.Position = UDim2.new(0, 0, 0, 0)
-	overlay.BackgroundColor3 = Color3.fromRGB(5, 1, 2)
-	overlay.BackgroundTransparency = 1
-	overlay.ClipsDescendants = true
-	overlay.Parent = spGui
-
-	local sectors = {}
-	for sec = 1, 4 do
-		local wall = Instance.new("TextLabel")
-		wall.Size = UDim2.new(1, 30, 0.25, 0)
-		wall.Position = UDim2.new(0, -10, (sec - 1) * 0.25, 0)
-		wall.BackgroundTransparency = 1
-		wall.Font = Enum.Font.Code
-		wall.TextSize = 17
-		wall.LineHeight = 1.15
-		wall.TextWrapped = false
-		wall.ClipsDescendants = true
-		wall.TextXAlignment = Enum.TextXAlignment.Left
-		wall.TextYAlignment = Enum.TextYAlignment.Top
-		wall.TextColor3 = Color3.fromRGB(205, 26, 28)
-		wall.TextTransparency = 1
-		wall.Text = buildSectorText(sec)
-		wall.ZIndex = 2
-		wall.Parent = overlay
-
-		local wallGrad = Instance.new("UIGradient")
-		wallGrad.Rotation = 35
-		wallGrad.Color = ColorSequence.new({
-			ColorSequenceKeypoint.new(0, Color3.fromRGB(130, 16, 18)),
-			ColorSequenceKeypoint.new(0.5, Color3.fromRGB(240, 35, 35)),
+local spGui = Instance.new("ScreenGui")
+spGui.Name = "ShineSplash"
+spGui.IgnoreGuiInset = true
+spGui.DisplayOrder = 999
+spGui.Parent = uiParent
+local overlay = Instance.new("Frame")
+overlay.Size = UDim2.new(1, 0, 1, 0)
+overlay.Position = UDim2.new(0, 0, 0, 0)
+overlay.BackgroundColor3 = Color3.fromRGB(5, 1, 2)
+overlay.BackgroundTransparency = 1
+overlay.ClipsDescendants = true
+overlay.Parent = spGui
+local sectors = {}
+for sec = 1, 4 do
+local wall = Instance.new("TextLabel")
+wall.Size = UDim2.new(1, 30, 0.25, 0)
+wall.Position = UDim2.new(0, -10, (sec - 1) * 0.25, 0)
+wall.BackgroundTransparency = 1
+wall.Font = Enum.Font.Code
+wall.TextSize = 17
+wall.LineHeight = 1.15
+wall.TextWrapped = false
+wall.ClipsDescendants = true
+wall.TextXAlignment = Enum.TextXAlignment.Left
+wall.TextYAlignment = Enum.TextYAlignment.Top
+wall.TextColor3 = Color3.fromRGB(205, 26, 28)
+wall.TextTransparency = 1
+wall.Text = buildSectorText(sec)
+wall.ZIndex = 2
+wall.Parent = overlay
+local wallGrad = Instance.new("UIGradient")
+wallGrad.Rotation = 35
+wallGrad.Color = ColorSequence.new({
+ColorSequenceKeypoint.new(0, Color3.fromRGB(130, 16, 18)),
+ColorSequenceKeypoint.new(0.5, Color3.fromRGB(240, 35, 35)),
 ColorSequenceKeypoint.new(1, Color3.fromRGB(120, 14, 16))
 })
 wallGrad.Parent = wall
@@ -393,35 +606,65 @@ if spGui then spGui:Destroy() end
 if onDone then onDone() end
 end)
 end
+-- === МУЗЫКАЛЬНЫЙ ПЛЕЕР ===
 local musicSound = Instance.new("Sound")
 musicSound.Name = "ShineMusic"
 musicSound.Looped = true
 musicSound.Volume = 0.55
 musicSound.Parent = SoundService
-local function playThemeMusic(th, autoPlay)
+local function fetchUrlBytes(url)
+local ok, data = pcall(function()
+return game:HttpGet(url)
+end)
+if ok and type(data) == "string" and #data > 2000 and not data:find("404: Not Found") then
+return data
+end
+local req = (syn and syn.request) or (http and http.request) or http_request or request
+if req then
+local ok2, res = pcall(function()
+return req({Url = url, Method = "GET"})
+end)
+if ok2 and res and type(res.Body) == "string" and #res.Body > 2000 and not res.Body:find("404: Not Found") then
+return res.Body
+end
+end
+return nil
+end
+local function playThemeMusic(th, autoPlay, statusCallback)
 local getAsset = getcustomasset or getsynasset
 if getAsset then
-if isfile and th.localFile and isfile(th.localFile) then
-local ok, asset = pcall(getAsset, th.localFile)
+-- 1. Локальный файл в папке workspace инжектора
+if isfile and th.localFile then
+local variants = {th.localFile, th.localFile:sub(1, 1):upper() .. th.localFile:sub(2)}
+for _, fn in ipairs(variants) do
+if isfile(fn) then
+local ok, asset = pcall(getAsset, fn)
 if ok and asset then
 musicSound.SoundId = asset
 if autoPlay then
 musicSound:Play()
 end
+if statusCallback then
+statusCallback("status: playing " .. fn)
+end
 return true
 end
 end
+end
+end
+-- 2. Скачивание с GitHub
 if th.remoteUrl and writefile then
-local ok, data = pcall(function()
-return game:HttpGet(th.remoteUrl)
-end)
-if ok and data and #data > 2000 and not data:find("404: Not Found") then
+local data = fetchUrlBytes(th.remoteUrl)
+if data then
 writefile(th.localFile, data)
 local ok2, asset = pcall(getAsset, th.localFile)
 if ok2 and asset then
 musicSound.SoundId = asset
 if autoPlay then
 musicSound:Play()
+end
+if statusCallback then
+statusCallback("status: downloaded " .. th.localFile)
 end
 return true
 end
@@ -432,6 +675,9 @@ musicSound.SoundId = th.fallbackId
 if autoPlay then
 musicSound:Play()
 end
+if statusCallback then
+statusCallback("status: fallback audio (put " .. th.localFile .. " in workspace)")
+end
 return false
 end
 local function loadAudioSource(inputStr)
@@ -439,15 +685,20 @@ local clean = tostring(inputStr or ""):gsub("^%s*(.-)%s*$", "%1")
 if clean == "" then
 return false
 end
-if clean:match("^https?://") then
 local getAsset = getcustomasset or getsynasset
-local req = (syn and syn.request) or (http and http.request) or http_request or request
-if getAsset and req and writefile then
-local ok, res = pcall(function()
-return req({Url = clean, Method = "GET"})
-end)
-if ok and res and res.Body and #res.Body > 1000 then
-writefile("shine_custom.mp3", res.Body)
+if getAsset and isfile and isfile(clean) then
+local ok, asset = pcall(getAsset, clean)
+if ok and asset then
+musicSound.SoundId = asset
+musicSound:Play()
+return true
+end
+end
+if clean:match("^https?://") then
+if getAsset and writefile then
+local body = fetchUrlBytes(clean)
+if body then
+writefile("shine_custom.mp3", body)
 musicSound.SoundId = getAsset("shine_custom.mp3")
 musicSound:Play()
 return true
@@ -464,29 +715,39 @@ return true
 end
 return false
 end
+-- === ОСНОВНОЙ ИНТЕРФЕЙС ===
 local s = Instance.new("ScreenGui")
 s.Name = "ShineGlass"
 s.ResetOnSpawn = false
 s.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 s.Parent = uiParent
-local fullSz = UDim2.new(0.86, 0, 0.82, 0)
-local fullPos = UDim2.new(0.07, 0, 0.09, 0)
+local fullSz = UDim2.new(0.84, 0, 0.80, 0)
+local fullPos = UDim2.new(0.08, 0, 0.11, 0)
 local miniSz = UDim2.new(0, 425, 0, 345)
-local miniPos = UDim2.new(0.04, 0, 0.18, 0)
+local miniPos = UDim2.new(0.06, 0, 0.22, 0)
 local mode = "mini"
 local prevMode = "mini"
 local activeTab = "farm"
+-- Внешний невидимый контейнер-якорь (чтобы голова СФа сверху и крылья по бокам не обрезались!)
+local host = Instance.new("Frame")
+host.Size = miniSz
+host.Position = miniPos
+host.BackgroundTransparency = 1
+host.Active = true
+host.Draggable = true
+host.ClipsDescendants = false
+host.Visible = false
+host.ZIndex = 1
+host.Parent = s
+local sfRig = createShadowFiendRig(host)
 local f = Instance.new("Frame")
-f.Size = miniSz
-f.Position = miniPos
+f.Size = UDim2.new(1, 0, 1, 0)
+f.Position = UDim2.new(0, 0, 0, 0)
 f.BackgroundColor3 = T.bg
-f.BackgroundTransparency = 0.10
-f.Active = true
-f.Draggable = true
+f.BackgroundTransparency = 0.08
 f.ClipsDescendants = true
-f.Visible = false
-f.ZIndex = 1
-f.Parent = s
+f.ZIndex = 2
+f.Parent = host
 Instance.new("UICorner", f).CornerRadius = UDim.new(0, 14)
 local fGrad = Instance.new("UIGradient")
 fGrad.Rotation = 135
@@ -499,7 +760,7 @@ fGrad.Parent = f
 local fSt = Instance.new("UIStroke")
 fSt.Color = Color3.new(1, 1, 1)
 fSt.Transparency = 0.10
-fSt.Thickness = 1.6
+fSt.Thickness = 1.7
 fSt.Parent = f
 local borderGrad = Instance.new("UIGradient")
 borderGrad.Color = ColorSequence.new({
@@ -540,7 +801,7 @@ particleLayer.ZIndex = 2
 particleLayer.Parent = f
 task.spawn(function()
 while s and s.Parent do
-if f.Visible and mode ~= "collapsed" then
+if host.Visible and mode ~= "collapsed" then
 if T.snow then
 local flake = Instance.new("TextLabel")
 flake.Size = UDim2.new(0, 14, 0, 14)
@@ -571,12 +832,12 @@ local sz = math.random(3, 6)
 ember.Size = UDim2.new(0, sz, 0, sz)
 ember.Position = UDim2.new(math.random(14, 96) / 100, 0, 1.02, 0)
 ember.BackgroundColor3 = (math.random(1, 2) == 1) and T.rd or T.glow
-ember.BackgroundTransparency = 0.35
+ember.BackgroundTransparency = 0.3
 ember.BorderSizePixel = 0
 ember.ZIndex = 2
 ember.Parent = particleLayer
 Instance.new("UICorner", ember).CornerRadius = UDim.new(1, 0)
-local dur = math.random(26, 42) / 10
+local dur = math.random(24, 40) / 10
 TweenService:Create(ember, TweenInfo.new(dur, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), {
 Position = UDim2.new(ember.Position.X.Scale + math.random(-5, 5) / 100, 0, -0.05, 0),
 BackgroundTransparency = 1
@@ -588,7 +849,7 @@ end
 end)
 end
 end
-task.wait(T.snow and 0.16 or 0.28)
+task.wait(T.snow and 0.16 or 0.24)
 end
 end)
 local topLine = Instance.new("Frame")
@@ -876,7 +1137,7 @@ mInput.Size = UDim2.new(1, -110, 0, 24)
 mInput.Position = UDim2.new(0, 12, 0, 34)
 mInput.BackgroundColor3 = T.sd
 mInput.BackgroundTransparency = 0.1
-mInput.PlaceholderText = "Audio ID или прямая ссылка .mp3..."
+mInput.PlaceholderText = "Audio ID, файл .mp3 или ссылка..."
 mInput.Text = T.localFile
 mInput.Font = Enum.Font.Code
 mInput.TextSize = 12
@@ -908,696 +1169,3 @@ volLabel.TextXAlignment = Enum.TextXAlignment.Left
 volLabel.ZIndex = 8
 volLabel.Parent = musicCard
 applyHandwrittenFont(volLabel, false)
-local volMinus = Instance.new("TextButton")
-volMinus.Size = UDim2.new(0, 28, 0, 20)
-volMinus.Position = UDim2.new(1, -68, 0, 65)
-volMinus.BackgroundColor3 = T.sd
-volMinus.Text = "-"
-volMinus.Font = Enum.Font.GothamBold
-volMinus.TextSize = 14
-volMinus.TextColor3 = T.tx
-volMinus.ZIndex = 9
-volMinus.Parent = musicCard
-Instance.new("UICorner", volMinus).CornerRadius = UDim.new(0, 5)
-local volPlus = Instance.new("TextButton")
-volPlus.Size = UDim2.new(0, 28, 0, 20)
-volPlus.Position = UDim2.new(1, -36, 0, 65)
-volPlus.BackgroundColor3 = T.sd
-volPlus.Text = "+"
-volPlus.Font = Enum.Font.GothamBold
-volPlus.TextSize = 14
-volPlus.TextColor3 = T.tx
-volPlus.ZIndex = 9
-volPlus.Parent = musicCard
-Instance.new("UICorner", volPlus).CornerRadius = UDim.new(0, 5)
-local stL = Instance.new("TextLabel")
-stL.Size = UDim2.new(1, -180, 0, 26)
-stL.Position = UDim2.new(0, 70, 1, -28)
-stL.BackgroundTransparency = 1
-stL.Text = "status: ready [Alt]"
-stL.TextSize = 18
-stL.TextColor3 = T.sb
-stL.TextXAlignment = Enum.TextXAlignment.Left
-stL.ZIndex = 6
-stL.Parent = f
-applyHandwrittenFont(stL, false)
-local userTag = Instance.new("TextLabel")
-userTag.Size = UDim2.new(0, 105, 0, 26)
-userTag.Position = UDim2.new(1, -115, 1, -28)
-userTag.BackgroundTransparency = 1
-userTag.Text = "@" .. lp.Name
-userTag.TextSize = 16
-userTag.TextColor3 = T.glow
-userTag.TextXAlignment = Enum.TextXAlignment.Right
-userTag.TextTruncate = Enum.TextTruncate.AtEnd
-userTag.ZIndex = 6
-userTag.Parent = f
-applyHandwrittenFont(userTag, true)
-mPlayBtn.MouseButton1Click:Connect(function()
-if musicSound.IsPlaying then
-musicSound:Pause()
-mPlayBtn.Text = "Play"
-stL.Text = "status: music paused"
-else
-musicSound:Resume()
-if not musicSound.IsPlaying then
-musicSound:Play()
-end
-mPlayBtn.Text = "Pause"
-stL.Text = "status: playing " .. T.trackTitle
-end
-end)
-mLoadBtn.MouseButton1Click:Connect(function()
-if loadAudioSource(mInput.Text) then
-mPlayBtn.Text = "Pause"
-stL.Text = "status: track loaded!"
-else
-stL.Text = "status: invalid audio ID/URL"
-end
-end)
-volMinus.MouseButton1Click:Connect(function()
-musicSound.Volume = math.max(0, math.floor((musicSound.Volume - 0.1) * 10 + 0.5) / 10)
-volLabel.Text = "Громкость: " .. math.floor(musicSound.Volume * 100) .. "%"
-end)
-volPlus.MouseButton1Click:Connect(function()
-musicSound.Volume = math.min(1, math.floor((musicSound.Volume + 0.1) * 10 + 0.5) / 10)
-volLabel.Text = "Громкость: " .. math.floor(musicSound.Volume * 100) .. "%"
-end)
-local toggleCards = {}
-local themeBtns = {}
-local function applyTheme(themeKey, autoPlayTrack)
-curThemeKey = themeKey
-T = THEMES[themeKey]
-f.BackgroundColor3 = T.bg
-fGrad.Color = ColorSequence.new({
-ColorSequenceKeypoint.new(0, T.g1),
-ColorSequenceKeypoint.new(0.5, T.bg),
-ColorSequenceKeypoint.new(1, T.g2)
-})
-borderGrad.Color = ColorSequence.new({
-ColorSequenceKeypoint.new(0, T.glow),
-ColorSequenceKeypoint.new(0.35, T.rd),
-ColorSequenceKeypoint.new(0.7, T.bg),
-ColorSequenceKeypoint.new(1, T.glow)
-})
-snowDecor.Visible = T.snow
-topLine.BackgroundColor3 = T.rd
-sd.BackgroundColor3 = T.sd
-sdLine.BackgroundColor3 = T.rd
-lgBox.BackgroundColor3 = T.cdOn
-lgSt.Color = T.rd
-lg.TextColor3 = T.glow
-tabIndicator.BackgroundColor3 = T.glow
-dot.BackgroundColor3 = T.glow
-tl.TextColor3 = T.tx
-badgeFrame.BackgroundColor3 = T.cdOn
-badgeSt.Color = T.rd
-badgeTxt.TextColor3 = T.glow
-box.ScrollBarImageColor3 = T.rd
-setPage.ScrollBarImageColor3 = T.rd
-for _, item in ipairs(topBtns) do
-item.btn.BackgroundColor3 = T.cd
-item.st.Color = T.br
-end
-colBtn.TextColor3 = T.tx
-szBtn.TextColor3 = T.tx
-xb.TextColor3 = T.rd
-dcPage.BackgroundColor3 = T.cd
-dcPageSt.Color = T.rd
-for _, p in ipairs(dcBigParts) do
-p.BackgroundColor3 = T.rd
-end
-for _, e in ipairs(dcBigEyes) do
-e.BackgroundColor3 = T.cd
-end
-dcTitle.TextColor3 = T.tx
-dcSub.TextColor3 = T.sb
-dcUrlLabel.TextColor3 = T.glow
-dcCopyBtn.BackgroundColor3 = T.rd
-musicCard.BackgroundColor3 = T.cd
-musicSt.Color = T.br
-mTitle.Text = T.trackTitle
-mTitle.TextColor3 = T.tx
-mPlayBtn.BackgroundColor3 = T.rd
-mInput.Text = T.localFile
-mInput.BackgroundColor3 = T.sd
-mInput.TextColor3 = T.tx
-mLoadBtn.BackgroundColor3 = T.cdOn
-mLoadBtn.TextColor3 = T.tx
-volLabel.TextColor3 = T.sb
-volMinus.BackgroundColor3 = T.sd
-volMinus.TextColor3 = T.tx
-volPlus.BackgroundColor3 = T.sd
-volPlus.TextColor3 = T.tx
-stL.TextColor3 = T.sb
-userTag.TextColor3 = T.glow
-for _, tc in ipairs(toggleCards) do
-local active = tc.getState()
-tc.r.BackgroundColor3 = active and T.cdOn or T.cd
-tc.rs.Color = active and T.glow or T.br
-tc.l1.TextColor3 = T.tx
-tc.l2.TextColor3 = T.sb
-tc.pl.BackgroundColor3 = active and T.rd or T.sd
-end
-for key, tb in pairs(themeBtns) do
-local sel = (key == themeKey)
-tb.btn.BackgroundColor3 = sel and T.cdOn or T.cd
-tb.st.Color = sel and T.glow or T.br
-tb.lbl.TextColor3 = sel and T.glow or T.tx
-tb.badge.Text = sel and "ACTIVE" or "SELECT"
-tb.badge.TextColor3 = sel and T.glow or T.sb
-end
-task.spawn(function()
-playThemeMusic(T, autoPlayTrack)
-mPlayBtn.Text = autoPlayTrack and "Pause" or "Play"
-end)
-end
-local themeOrder = {"crimson", "newyear", "violet", "emerald"}
-for i, tKey in ipairs(themeOrder) do
-local th = THEMES[tKey]
-local tb = Instance.new("TextButton")
-tb.Size = UDim2.new(1, 0, 0, 44)
-tb.BackgroundColor3 = T.cd
-tb.BackgroundTransparency = 0.08
-tb.Text = ""
-tb.AutoButtonColor = false
-tb.LayoutOrder = i + 1
-tb.ZIndex = 7
-tb.Parent = setPage
-Instance.new("UICorner", tb).CornerRadius = UDim.new(0, 9)
-local tSt = Instance.new("UIStroke")
-tSt.Color = T.br
-tSt.Transparency = 0.35
-tSt.Parent = tb
-local previewDot = Instance.new("Frame")
-previewDot.Size = UDim2.new(0, 16, 0, 16)
-previewDot.Position = UDim2.new(0, 12, 0.5, -8)
-previewDot.BackgroundColor3 = th.rd
-previewDot.ZIndex = 8
-previewDot.Parent = tb
-Instance.new("UICorner", previewDot).CornerRadius = UDim.new(1, 0)
-local tLbl = Instance.new("TextLabel")
-tLbl.Size = UDim2.new(1, -110, 1, 0)
-tLbl.Position = UDim2.new(0, 36, 0, 0)
-tLbl.BackgroundTransparency = 1
-tLbl.Text = th.name
-tLbl.TextSize = 20
-tLbl.TextColor3 = T.tx
-tLbl.TextXAlignment = Enum.TextXAlignment.Left
-tLbl.ZIndex = 8
-tLbl.Parent = tb
-applyHandwrittenFont(tLbl, true)
-local tBadge = Instance.new("TextLabel")
-tBadge.Size = UDim2.new(0, 65, 1, 0)
-tBadge.Position = UDim2.new(1, -75, 0, 0)
-tBadge.BackgroundTransparency = 1
-tBadge.Text = "SELECT"
-tBadge.Font = Enum.Font.GothamBold
-tBadge.TextSize = 11
-tBadge.TextColor3 = T.sb
-tBadge.TextXAlignment = Enum.TextXAlignment.Right
-tBadge.ZIndex = 8
-tBadge.Parent = tb
-themeBtns[tKey] = {btn = tb, st = tSt, lbl = tLbl, badge = tBadge}
-tb.MouseButton1Click:Connect(function()
-applyTheme(tKey, true)
-stL.Text = "status: theme -> " .. th.name
-end)
-end
-local function copyDiscordLink()
-if setclipboard then
-pcall(setclipboard, DISCORD_URL)
-elseif toclipboard then
-pcall(toclipboard, DISCORD_URL)
-end
-stL.Text = "status: ссылка скопирована! (Ctrl+V)"
-dcCopyBtn.Text = "Ссылка скопирована!"
-task.delay(1.5, function()
-if dcCopyBtn and dcCopyBtn.Parent then
-dcCopyBtn.Text = "Скопировать ссылку на Discord"
-end
-end)
-end
-local function switchTab(tabName)
-activeTab = tabName
-local isFarm = (tabName == "farm")
-local isDc = (tabName == "discord")
-local isSet = (tabName == "settings")
-box.Visible = isFarm and (mode ~= "collapsed")
-dcPage.Visible = isDc and (mode ~= "collapsed")
-setPage.Visible = isSet and (mode ~= "collapsed")
-local indY = isFarm and 61 or (isDc and 107 or 153)
-TweenService:Create(tabIndicator, TweenInfo.new(0.24, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
-Position = UDim2.new(0, 2, 0, indY)
-}):Play()
-tabFarmBtn.BackgroundColor3 = isFarm and T.cdOn or T.cd
-tabFarmSt.Color = isFarm and T.rd or T.br
-for _, p in ipairs(farmParts) do
-p.BackgroundColor3 = isFarm and T.glow or T.tx
-end
-tabDcBtn.BackgroundColor3 = isDc and T.cdOn or T.cd
-tabDcSt.Color = isDc and T.rd or T.br
-for _, p in ipairs(dcSmallParts) do
-p.BackgroundColor3 = isDc and T.glow or T.tx
-end
-for _, e in ipairs(dcSmallEyes) do
-e.BackgroundColor3 = T.sd
-end
-tabSetBtn.BackgroundColor3 = isSet and T.cdOn or T.cd
-tabSetSt.Color = isSet and T.rd or T.br
-for _, p in ipairs(setParts) do
-p.BackgroundColor3 = isSet and T.glow or T.tx
-end
-setHole.BackgroundColor3 = T.sd
-end
-tabFarmBtn.MouseButton1Click:Connect(function()
-switchTab("farm")
-end)
-tabDcBtn.MouseButton1Click:Connect(function()
-switchTab("discord")
-end)
-tabSetBtn.MouseButton1Click:Connect(function()
-switchTab("settings")
-end)
-dcCopyBtn.MouseButton1Click:Connect(function()
-copyDiscordLink()
-end)
-playSplash("Вас приветствует shine!", function()
-if s and s.Parent then
-f.Visible = true
-switchTab("farm")
-end
-end)
-local on = {
-ham = false,
-qte = false,
-spd = false,
-afk = true
-}
-local tr = false
-local hd = false
-local function setH(v)
-if hd == v then
-return
-end
-hd = v
-local c = workspace.CurrentCamera
-local cx = c and c.ViewportSize.X / 2 or 500
-local cy = c and c.ViewportSize.Y / 2 or 500
-pcall(function()
-VirtualInputManager:SendMouseButtonEvent(cx, cy, 0, v, game, 1)
-VirtualInputManager:SendKeyEvent(v, Enum.KeyCode.Space, false, game)
-end)
-if v then
-if mouse1press then
-pcall(mouse1press)
-end
-else
-if mouse1release then
-pcall(mouse1release)
-end
-end
-end
-local function punch()
-local c = workspace.CurrentCamera
-local cx = c and c.ViewportSize.X / 2 or 500
-local cy = c and c.ViewportSize.Y / 2 or 500
-pcall(function()
-VirtualInputManager:SendMouseButtonEvent(cx, cy, 0, true, game, 1)
-end)
-if mouse1press then
-pcall(mouse1press)
-end
-local ch = lp.Character
-local tool = ch and ch:FindFirstChildOfClass("Tool")
-if tool then
-pcall(function()
-tool:Activate()
-end)
-end
-task.wait(0.08)
-pcall(function()
-VirtualInputManager:SendMouseButtonEvent(
-cx, cy, 0, false, game, 1)
-end)
-if mouse1release then
-pcall(mouse1release)
-end
-end
-local function applyWin(m)
-mode = m
-local visW = (m ~= "collapsed")
-box.Visible = visW and (activeTab == "farm")
-dcPage.Visible = visW and (activeTab == "discord")
-setPage.Visible = visW and (activeTab == "settings")
-stL.Visible = visW
-userTag.Visible = visW
-dot.Visible = visW
-tabFarmBtn.Visible = visW
-tabDcBtn.Visible = visW
-tabSetBtn.Visible = visW
-tabIndicator.Visible = visW
-topLine.Visible = visW
-colBtn.Text = visW and "-" or "+"
-if m == "collapsed" then
-TweenService:Create(f, TweenInfo.new(0.22), {
-Size = UDim2.new(f.Size.X.Scale, f.Size.X.Offset, 0, 40)
-}):Play()
-elseif m == "full" then
-prevMode = "full"
-TweenService:Create(f, TweenInfo.new(0.25), {
-Size = fullSz,
-Position = fullPos
-}):Play()
-else
-prevMode = "mini"
-TweenService:Create(f, TweenInfo.new(0.25), {
-Size = miniSz,
-Position = miniPos
-}):Play()
-end
-end
-colBtn.MouseButton1Click:Connect(function()
-if mode == "collapsed" then
-applyWin(prevMode)
-else
-applyWin("collapsed")
-end
-end)
-szBtn.MouseButton1Click:Connect(function()
-if mode == "full" then
-applyWin("mini")
-else
-applyWin("full")
-end
-end)
-xb.MouseButton1Click:Connect(function()
-for k in pairs(on) do
-on[k] = false
-end
-tr = false
-setH(false)
-if musicSound then
-musicSound:Stop()
-musicSound:Destroy()
-end
-local hum = lp.Character and lp.Character:FindFirstChildOfClass("Humanoid")
-if hum then
-hum.WalkSpeed = 16
-end
-f.Visible = false
-playSplash("Был рад встрече)", function()
-if s then
-s:Destroy()
-end
-end)
-end)
-UserInputService.InputBegan:Connect(function(i, gp)
-if not gp and (i.KeyCode == Enum.KeyCode.LeftAlt or i.KeyCode == Enum.KeyCode.RightAlt) and s.Parent then
-f.Visible = not f.Visible
-end
-end)
-local toggleTweenInfo = TweenInfo.new(0.24, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
-local function addT(nm, ds, k)
-local r = Instance.new("TextButton")
-r.Size = UDim2.new(1, 0, 0, 54)
-r.BackgroundColor3 = on[k] and T.cdOn or T.cd
-r.BackgroundTransparency = 0.08
-r.Text = ""
-r.AutoButtonColor = false
-r.ZIndex = 7
-r.Parent = box
-Instance.new("UICorner", r).CornerRadius = UDim.new(0, 10)
-local rs = Instance.new("UIStroke")
-rs.Color = on[k] and T.glow or T.br
-rs.Transparency = on[k] and 0.12 or 0.4
-rs.Thickness = 1.1
-rs.Parent = r
-local l1 = Instance.new("TextLabel")
-l1.Size = UDim2.new(1, -58, 0, 22)
-l1.Position = UDim2.new(0, 12, 0, 5)
-l1.BackgroundTransparency = 1
-l1.Text = nm
-l1.TextSize = 20
-l1.TextColor3 = T.tx
-l1.TextXAlignment = Enum.TextXAlignment.Left
-l1.ZIndex = 8
-l1.Parent = r
-applyHandwrittenFont(l1, true)
-local l2 = Instance.new("TextLabel")
-l2.Size = UDim2.new(1, -58, 0, 18)
-l2.Position = UDim2.new(0, 12, 0, 28)
-l2.BackgroundTransparency = 1
-l2.Text = ds
-l2.TextSize = 15
-l2.TextColor3 = T.sb
-l2.TextXAlignment = Enum.TextXAlignment.Left
-l2.ZIndex = 8
-l2.Parent = r
-applyHandwrittenFont(l2, false)
-local pl = Instance.new("Frame")
-pl.Size = UDim2.new(0, 40, 0, 20)
-pl.Position = UDim2.new(1, -50, 0.5, -10)
-pl.BackgroundColor3 = on[k] and T.rd or T.sd
-pl.ZIndex = 8
-pl.Parent = r
-Instance.new("UICorner", pl).CornerRadius = UDim.new(1, 0)
-local dt = Instance.new("Frame")
-dt.Size = UDim2.new(0, 15, 0, 15)
-dt.Position = on[k] and UDim2.new(1, -17.5, 0.5, -7.5) or UDim2.new(0, 2.5, 0.5, -7.5)
-dt.BackgroundColor3 = Color3.new(1, 1, 1)
-dt.ZIndex = 9
-dt.Parent = pl
-Instance.new("UICorner", dt).CornerRadius = UDim.new(1, 0)
-table.insert(toggleCards, {
-r = r,
-rs = rs,
-l1 = l1,
-l2 = l2,
-pl = pl,
-getState = function()
-return on[k]
-end
-})
-r.MouseEnter:Connect(function()
-if not on[k] then
-TweenService:Create(r, TweenInfo.new(0.15), {BackgroundColor3 = T.cdHv}):Play()
-end
-end)
-r.MouseLeave:Connect(function()
-if not on[k] then
-TweenService:Create(r, TweenInfo.new(0.15), {BackgroundColor3 = T.cd}):Play()
-end
-end)
-r.MouseButton1Click:Connect(function()
-on[k] = not on[k]
-local v = on[k]
-if not v and k == "ham" then
-tr = false
-setH(false)
-stL.Text = "status: stopped"
-elseif not v and k == "spd" then
-local hum = lp.Character and lp.Character:FindFirstChildOfClass("Humanoid")
-if hum then
-hum.WalkSpeed = 16
-end
-elseif v and k == "qte" and not on.ham then
-stL.Text = "status: qte active"
-end
-TweenService:Create(dt, toggleTweenInfo, {
-Position = v and UDim2.new(1, -17.5, 0.5, -7.5) or UDim2.new(0, 2.5, 0.5, -7.5)
-}):Play()
-TweenService:Create(pl, toggleTweenInfo, {
-BackgroundColor3 = v and T.rd or T.sd
-}):Play()
-TweenService:Create(r, toggleTweenInfo, {
-BackgroundColor3 = v and T.cdOn or T.cd
-}):Play()
-TweenService:Create(rs, toggleTweenInfo, {
-Color = v and T.glow or T.br,
-Transparency = v and 0.12 or 0.4
-}):Play()
-end)
-end
-addT("Auto Hammer Cycle", "5 ударов -> удержание шара -> КД 5с", "ham")
-addT("Auto Yellow QTE", "Попадание в жёлтую зону тренажёров", "qte")
-addT("Speed Boost", "Быстрый бег между тренажёрами (38)", "spd")
-addT("Anti-AFK", "Защита от кика за бездействие", "afk")
-applyTheme("crimson", true)
-switchTab("farm")
-lp.Idled:Connect(function()
-if on.afk then
-VirtualUser:CaptureController()
-VirtualUser:ClickButton2(Vector2.new())
-end
-end)
-local function vis(o)
-local c = o
-while c and c ~= playerGui do
-if c:IsA("GuiObject") and not c.Visible then
-return false
-end
-if c:IsA("ScreenGui") and not c.Enabled then
-return false
-end
-c = c.Parent
-end
-return true
-end
-local function getEx()
-local cam = workspace.CurrentCamera
-local mY = (cam and cam.ViewportSize.Y or 800) * 0.5
-local ex, bX, pL, pW = false, nil, nil, nil
-local bw, pw = 0, 9999
-for _, u in ipairs(playerGui:GetChildren()) do
-if u:IsA("ScreenGui") and u.Enabled and u.Name ~= "ShineGlass" and u.Name ~= "ShineSplash" then
-for _, o in ipairs(u:GetDescendants()) do
-if o:IsA("TextLabel") and o.TextTransparency < 0.9 and o.AbsoluteSize.Y > 0 and vis(o) then
-local tx = o.Text:lower()
-if tx:find("exhaust") or tx:find("истощени") or tx:find("преодолеть") then
-ex = true
-break
-end
-end
-end
-if ex then
-for _, o in ipairs(u:GetDescendants()) do
-if o:IsA("GuiObject") and o.AbsoluteSize.X > 0 and o.AbsoluteSize.Y > 0 and vis(o) then
-local w, h = o.AbsoluteSize.X, o.AbsoluteSize.Y
-local cy = o.AbsolutePosition.Y + h / 2
-if math.abs(cy - mY) < 120 then
-if math.abs(w - h) <= 10 and w >= 18 and w <= 55 then
-local isVis = (o.BackgroundTransparency < 0.95) or ((o:IsA("ImageLabel") or o:IsA("ImageButton")) and o.ImageTransparency < 0.95)
-if isVis and w > bw then
-bw = w
-bX = o.AbsolutePosition.X + w / 2
-end
-elseif w >= 45 and w <= 260 and h >= 22 and h <= 58 and o.BackgroundTransparency < 0.85 then
-if w < pw then
-pw = w
-pL = o.AbsolutePosition.X
-pW = w
-end
-end
-end
-end
-end
-return true, bX, pL, pW
-end
-end
-end
-return false, nil, nil, nil
-end
-local lC = nil
-local cn
-cn = RunService.RenderStepped:Connect(function(dt)
-if not s or not s.Parent then
-cn:Disconnect()
-return
-end
-borderGrad.Rotation = (borderGrad.Rotation + dt * 45) % 360
-dot.BackgroundTransparency = 0.2 + math.abs(math.sin(tick() * 2.5)) * 0.55
-local char = lp.Character
-local hum = char and char:FindFirstChildOfClass("Humanoid")
-if on.spd and hum and hum.Health > 0 then
-if hum.WalkSpeed < 38 then
-hum.WalkSpeed = 38
-end
-end
-if on.ham and tr then
-local ex, bX, pL, pW = getEx()
-if ex and bX and pL and pW then
-local pR = pL + pW
-local pC = pL + pW * 0.5
-local q = pW * 0.25
-local vel = (lC and dt > 0) and (pC - lC) / dt or 0
-lC = pC
-setH(bX > pR - q or (bX >= pL + q and pC + vel * 0.06 < bX))
-else
-lC = nil
-setH(ex)
-end
-return
-end
-lC = nil
-if not on.qte then
-return
-end
-for _, u in ipairs(playerGui:GetChildren()) do
-if u:IsA("ScreenGui") and u.Enabled and u.Name ~= "ShineGlass" and u.Name ~= "ShineSplash" then
-local yz, sl = {}, {}
-for _, o in ipairs(u:GetDescendants()) do
-if o:IsA("GuiObject") and o.AbsoluteSize.X > 0 and o.AbsoluteSize.Y > 0 and vis(o) then
-local c = o.BackgroundColor3
-if (o:IsA("ImageLabel") or o:IsA("ImageButton")) and o.BackgroundTransparency > 0.9 then
-c = o.ImageColor3
-end
-local r, gr, b = c.R * 255, c.G * 255, c.B * 255
-if r > 190 and gr > 120 and gr < 225 and b < 90 and o.AbsoluteSize.Y >= 20 and o.AbsoluteSize.X >= 10 then
-table.insert(yz, o)
-elseif r > 235 and gr > 235 and b > 235 and o.AbsoluteSize.X <= 18 and o.AbsoluteSize.Y >= 25 then
-table.insert(sl, o)
-end
-end
-end
-for _, l in ipairs(sl) do
-local cx = l.AbsolutePosition.X + l.AbsoluteSize.X / 2
-local cy = l.AbsolutePosition.Y + l.AbsoluteSize.Y / 2
-for _, z in ipairs(yz) do
-if math.abs(cy - (z.AbsolutePosition.Y + z.AbsoluteSize.Y / 2)) < 35 and cx >= z.AbsolutePosition.X and cx <= z.AbsolutePosition.X + z.AbsoluteSize.X then
-punch()
-return
-end
-end
-end
-end
-end
-end)
-task.spawn(function()
-while s and s.Parent do
-if on.ham then
-tr = false
-setH(false)
-task.wait(0.25)
-for i = 1, 5 do
-if not on.ham or not s.Parent then
-break
-end
-stL.Text = "status: hit " .. i .. "/5"
-punch()
-if i < 5 then
-task.wait(0.62)
-end
-end
-task.wait(0.18)
-if on.ham and s.Parent then
-stL.Text = "status: start test..."
-punch()
-end
-tr = true
-local t0 = tick()
-local sn = false
-while on.ham and s.Parent and tick() - t0 < 8 do
-stL.Text = "status: tracking orb..."
-if getEx() then
-sn = true
-elseif sn and tick() - t0 > 0.8 then
-break
-end
-task.wait(0.03)
-end
-tr = false
-setH(false)
-local t1 = tick()
-while on.ham and s.Parent and tick() - t1 < 5 do
-local rem = math.ceil(5 - (tick() - t1))
-stL.Text = "status: cd " .. rem .. "s"
-task.wait(0.1)
-end
-else
-tr = false
-setH(false)
-task.wait(0.2)
-end
-end
-end)
