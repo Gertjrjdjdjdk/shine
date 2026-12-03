@@ -20,8 +20,8 @@ if SoundService:FindFirstChild("ShineMusic") then
 	SoundService.ShineMusic:Destroy()
 end
 
-local DISCORD_URL = "https:" .. "//discord.gg/Y8vExTwwQ"
-local REPO_RAW = "https:" .. "//://githubusercontent.com"
+local DISCORD_URL = "https://discord.gg"
+local REPO_RAW = "https://githubusercontent.com"
 
 local THEMES = {
 	crimson = {
@@ -250,14 +250,14 @@ end
 local dirChunks = {
 	"Volume in drive C is SHINE_OS [8A4F]",
 	"Directory of C:\\Windows\\System32\\shine",
-	"04.12.2026 02:25 <DIR> . [0x7FF8A1]",
-	"04.12.2026 02:25 <DIR> .. [0x7FF8A2]",
-	"04.12.2026 02:25 148,992 shine_core.sys",
-	"04.12.2026 02:25 64,512 mog_hook_x64.dll",
+	"04.12.2026 02:37 <DIR> . [0x7FF8A1]",
+	"04.12.2026 02:37 <DIR> .. [0x7FF8A2]",
+	"04.12.2026 02:37 148,992 shine_core.sys",
+	"04.12.2026 02:37 64,512 mog_hook_x64.dll",
 	"Directory of C:\\Shine\\MogAscension\\Core",
-	"04.12.2026 02:25 32,768 orb_tracker.bin",
-	"04.12.2026 02:25 19,456 qte_resolver.dat",
-	"04.12.2026 02:25 512,000 glass_render.pak",
+	"04.12.2026 02:37 32,768 orb_tracker.bin",
+	"04.12.2026 02:37 19,456 qte_resolver.dat",
+	"04.12.2026 02:37 512,000 glass_render.pak",
 	"14 File(s) 1,842,920 bytes | 0 Error(s)"
 }
 
@@ -1237,7 +1237,8 @@ end)
 end
 task.wait(0.08)
 pcall(function()
-VirtualInputManager:SendMouseButtonEvent(cx, cy, 0, false, game, 1)
+VirtualInputManager:SendMouseButtonEvent(
+cx, cy, 0, false, game, 1)
 end)
 if mouse1release then
 pcall(mouse1release)
