@@ -16,7 +16,7 @@ if uiParent:FindFirstChild("ShineSplash") then
 	uiParent.ShineSplash:Destroy()
 end
 
-local DISCORD_URL = "https://discord.gg"
+local DISCORD_URL = "https://discord.gg/DCACSnce3"
 
 local THEMES = {
 	crimson = {
@@ -99,7 +99,6 @@ local function applyHandwrittenFont(label, isBold)
 	end)
 end
 
--- === ВЕКТОРНЫЕ ИКОНКИ ===
 local function createDiscordLogo(parent, scale, mainColor, eyeColor, baseZ)
 	local z = baseZ or 6
 	local wrap = Instance.new("Frame")
@@ -230,14 +229,14 @@ end
 local dirChunks = {
 	"Volume in drive C is SHINE_OS [8A4F]",
 	"Directory of C:\\Windows\\System32\\shine",
-	"04.12.2026 02:59 <DIR> . [0x7FF8A1]",
-	"04.12.2026 02:59 <DIR> .. [0x7FF8A2]",
-	"04.12.2026 02:59 148,992 shine_core.sys",
-	"04.12.2026 02:59 64,512 mog_hook_x64.dll",
+	"04.12.2026 16:09 <DIR> . [0x7FF8A1]",
+	"04.12.2026 16:09 <DIR> .. [0x7FF8A2]",
+	"04.12.2026 16:09 148,992 shine_core.sys",
+	"04.12.2026 16:09 64,512 mog_hook_x64.dll",
 	"Directory of C:\\Shine\\MogAscension\\Core",
-	"04.12.2026 02:59 32,768 orb_tracker.bin",
-	"04.12.2026 02:59 19,456 qte_resolver.dat",
-	"04.12.2026 02:59 512,000 glass_render.pak",
+	"04.12.2026 16:09 32,768 orb_tracker.bin",
+	"04.12.2026 16:09 19,456 qte_resolver.dat",
+	"04.12.2026 16:09 512,000 glass_render.pak",
 	"14 File(s) 1,842,920 bytes | 0 Error(s)"
 }
 
@@ -319,7 +318,7 @@ local function playSplash(mainText, onDone)
 	mainLabel.TextColor3 = Color3.new(1, 1, 1)
 	mainLabel.MaxVisibleGraphemes = 0
 	mainLabel.ZIndex = 10
-mainLabel.Parent = overlay
+	mainLabel.Parent = overlay
 applyHandwrittenFont(mainLabel, true)
 local grad = Instance.new("UIGradient")
 grad.Rotation = 90
@@ -376,7 +375,6 @@ if spGui then spGui:Destroy() end
 if onDone then onDone() end
 end)
 end
--- === ОСНОВНОЙ ИНТЕРФЕЙС ===
 local s = Instance.new("ScreenGui")
 s.Name = "ShineGlass"
 s.ResetOnSpawn = false
@@ -642,7 +640,6 @@ end
 local colBtn = mkTop("-", -88, T.tx)
 local szBtn = mkTop("[]", -60, T.tx)
 local xb = mkTop("X", -32, T.rd)
--- === ВКЛАДКА 1: ФАРМ-МОДУЛИ ===
 local box = Instance.new("ScrollingFrame")
 box.Size = UDim2.new(1, -76, 1, -84)
 box.Position = UDim2.new(0, 68, 0, 46)
@@ -666,7 +663,6 @@ list.Parent = box
 list:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
 box.CanvasSize = UDim2.new(0, 0, 0, list.AbsoluteContentSize.Y + 12)
 end)
--- === ВКЛАДКА 2: DISCORD ===
 local dcPage = Instance.new("Frame")
 dcPage.Size = UDim2.new(1, -80, 1, -84)
 dcPage.Position = UDim2.new(0, 68, 0, 46)
@@ -729,7 +725,6 @@ dcCopyBtn.ZIndex = 9
 dcCopyBtn.Parent = dcPage
 applyHandwrittenFont(dcCopyBtn, true)
 Instance.new("UICorner", dcCopyBtn).CornerRadius = UDim.new(0, 9)
--- === ВКЛАДКА 3: НАСТРОЙКИ (ТЕМЫ) ===
 local setPage = Instance.new("ScrollingFrame")
 setPage.Size = UDim2.new(1, -76, 1, -84)
 setPage.Position = UDim2.new(0, 68, 0, 46)
@@ -962,7 +957,6 @@ f.Visible = true
 switchTab("farm")
 end
 end)
--- === СОСТОЯНИЯ МОДУЛЕЙ ===
 local on = {
 ham = false,
 qte = false,
